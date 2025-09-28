@@ -16,7 +16,22 @@ btn.addEventListener('click',()=>{
 
 });
 });
+ const menuIcon = document.querySelector("#menu-icon");
+  const navbar = document.querySelector(".navbar");
 
+  // لما نضغط على الأيقونة
+  menuIcon.addEventListener("click", () => {
+    menuIcon.classList.toggle("bx-x"); // يغير شكل الايقونة
+    navbar.classList.toggle("active"); // يفتح/يقفل القائمة
+  });
+
+  // لما نضغط على أي لينك جوه القائمة في الموبايل -> يقفل القائمة
+  document.querySelectorAll(".navbar ul li a").forEach(link => {
+    link.addEventListener("click", () => {
+      menuIcon.classList.remove("bx-x");
+      navbar.classList.remove("active");
+    });
+  });
 const arrowRight = document.querySelector('.portfolio-box .navigation .arrow-right');
 const arrowLeft = document.querySelector('.portfolio-box .navigation .arrow-left');
 

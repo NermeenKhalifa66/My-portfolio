@@ -15,6 +15,10 @@ html{
     font-size: 62.5%;
 }
 
+body::before,
+body::after {
+    pointer-events: none; /* كده الخلفية مش هتمنع الضغط */
+}
 
 :root{
     --bg-color:#040711;
@@ -193,10 +197,19 @@ section.active{
      margin: 1rem 0 2.5rem;  
     font-size: 1.6rem;
 }
-.home-details .btn-sci{
+
+.home-details .btn-sci {
     display: flex;
     align-items: center;
+    gap: 5rem; /* مسافة بين الزرار والسوشيال */
 }
+.home-details .btn-sci,
+.home-details .btn-sci .btn {
+    position: relative;
+    z-index: 10;
+}
+
+/* زرار الـ CV */
 .home-details .btn-sci .btn {
     display: inline-block;
     padding: 1rem 3rem;
@@ -208,32 +221,41 @@ section.active{
     font-size: 1.6rem;
     font-weight: 500;
     cursor: pointer;
-   
+    transition: all 0.1s linear; /* أنيميشن ناعم */
+    text-align: center;
+     margin-top: 30px;
 }
-.home-details .btn-sci .btn:hover {
-    background: none;
-    color: var(--button-color);
-    box-shadow: none;
-    cursor: pointer;
 
+/* التأثير عند الهوفر */
+.home-details .btn-sci .btn:hover {
+    background: var(--white-color);
+    color: var(--main-color);
+    box-shadow: 0 0 1.2rem var(--main-color);
+    transform: scale(1.05);
 }
-.home-details .btn-sci .sci{
-    margin-left: 2rem;
-}
-.home-details .btn-sci .sci a{
+
+/* الأيقونات */
+.home-details .btn-sci .sci a {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
     padding: 0.8rem;
     border: 0.2rem solid var(--main-color);
     border-radius: 50%;
     font-size: 2rem;
     color: var(--main-color);
-    margin: 0 0.8rem;
-    transition: 0.05s;
+    transition: all  0.1s linear;
+    margin-top: 30px;
 }
-.home-details .btn-sci .sci a:hover{
+
+/* هوفر الأيقونات */
+.home-details .btn-sci .sci a:hover {
     background: var(--main-color);
     color: var(--white-color);
+    transform: scale(1.1);
 }
+
+
 .home-img .img-box{
     position: relative;
     width: 25vw;
@@ -284,7 +306,7 @@ section.active{
     
     width: 100%;
     height: 100%;
-    padding: 80rem 9% 30rem;
+    padding: 100rem 9% 30rem;
 }
 .service .heading {
       text-align: center;
@@ -354,7 +376,7 @@ transition: 0.1s;
 .resume{  
     width: 100%;
     height: 100%;
-    padding: 40rem 9% 30rem;
+    padding: 30rem 9% 30rem;
 }
 .resume-container{
     display: grid;
@@ -517,7 +539,7 @@ color: var(--main-color);
 .portfolio{
    width: 100%;
     height: 100%;
-    padding: 20rem 9% 30rem; 
+    padding: 70rem 9% 30rem; 
 }
 .portfolio .heading {
       text-align: center;
@@ -642,7 +664,8 @@ margin-left: 1.5rem;
 .contact{
     width: 100%;
     height: 100%;
-    padding: 20rem 9% 30rem;
+    padding: 60rem 9% 30rem;
+   
 }
 .contact .heading {
       text-align: center;
@@ -689,6 +712,7 @@ margin-left: 1.5rem;
     padding: 2.5rem 3.5rem 3.5rem;
     border-radius: 1rem;
     text-align: center;
+     margin-bottom: 10rem;
 }
 .contact-box .field-box{
     display: grid;
@@ -740,49 +764,41 @@ margin-left: 1.5rem;
 
 /* =========================
    Responsive Styles
-   ========================= */
 
-/* للأجهزة الكبيرة (اللابتوب العادي) */
-@media (max-width: 1200px) {
+  /* 📱 موبايل صغير */
+@media (max-width: 576px) {
+   .space {
+    margin-bottom: 20rem; /* مسافة كبيرة بين الأقسام */
+  } 
   html {
-    font-size: 55%;
+    font-size: 50%;
   }
-
-  .home-img .img-box {
-    width: 30vw;
-    height: 30vw;
-  }
-
-  .services-container {
-    grid-template-columns: 1fr 1fr;
-  }
+  .home-details .btn-sci {
+    display:inline-block;
 }
 
-/* للأجهزة المتوسطة (تابلت) */
-@media (max-width: 992px) {
   header {
-    padding: 2rem;
+    padding: 1.5rem 2rem;
   }
 
   #menu-icon {
     display: block;
-    font-size: 3.5rem;
     cursor: pointer;
+    color: var(--white-color);
   }
 
   header .navbar {
     position: absolute;
     top: 100%;
-    left: -100%;
+    right: -100%;
     width: 100%;
     background: var(--second-bg-color);
     flex-direction: column;
-    align-items: center;
-    transition: 0.3s;
+    transition: 0.4s;
   }
 
   header .navbar.active {
-    left: 0;
+    right: 0;
   }
 
   header .navbar ul {
@@ -791,45 +807,30 @@ margin-left: 1.5rem;
 
   header .navbar ul li a {
     padding: 1.5rem;
-    font-size: 2.2rem;
+    display: block;
+    text-align: center;
+    font-size: 2rem;
   }
 
   .home {
     flex-direction: column;
-    gap: 3rem;
     text-align: center;
+    gap: 3rem;
+    
   }
 
   .home-img .img-box {
-    width: 40vw;
-    height: 40vw;
-  }
-
-  .resume-container {
-    grid-template-columns: 1fr;
-  }
-
-  .contact-container {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* للأجهزة الصغيرة (موبايل) */
-@media (max-width: 768px) {
-  html {
-    font-size: 50%;
-  }
-
-  .home-details h1 {
-    font-size: 3rem;
-  }
-
-  .home-img .img-box {
-    width: 55vw;
-    height: 55vw;
+    width: 60vw;
+    height: 60vw;
+    
   }
 
   .services-container {
+    margin-bottom: 15rem;
+    grid-template-columns: 1fr;
+  }
+
+  .resume-container {
     grid-template-columns: 1fr;
   }
 
@@ -843,8 +844,8 @@ margin-left: 1.5rem;
     grid-template-columns: 1fr;
   }
 
-  .portfolio-box .portfolio-carousel {
-    height: 30rem;
+  .contact-container {
+    grid-template-columns: 1fr;
   }
 
   .contact-box form {
@@ -856,108 +857,37 @@ margin-left: 1.5rem;
   }
 }
 
-/* للشاشات الأصغر من 480px */
-@media (max-width: 480px) {
-  html {
-    font-size: 45%;
-  }
-
-  header #logo {
-    font-size: 2.4rem;
-  }
-
-  .home-details h1 {
-    font-size: 2.4rem;
-  }
-
-  .home-details h2 {
-    font-size: 1.8rem;
-  }
-
-  .home-img .img-box {
-    width: 65vw;
-    height: 65vw;
-  }
-
-  .btn {
-    font-size: 1.4rem;
-    padding: 0.8rem 2rem;
-  }
-
-  .contact-box .btn {
-    font-size: 1.4rem;
-    padding: 0.8rem 2rem;
-  }
-}
-
-/* =========================
-   Responsive Styles
-   ========================= */
-
-/* للأجهزة الكبيرة (اللابتوب العادي) */
-@media (max-width: 1200px) {
+/* 📲 تابلت */
+@media (min-width: 577px) and (max-width: 992px) {
   html {
     font-size: 55%;
   }
-
-  .home-img .img-box {
-    width: 30vw;
-    height: 30vw;
-  }
-
-  .services-container {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-/* للأجهزة المتوسطة (تابلت) */
-@media (max-width: 992px) {
-  header {
-    padding: 2rem;
-  }
-
-  #menu-icon {
-    display: block;
-    font-size: 3.5rem;
-    cursor: pointer;
-  }
-
-  header .navbar {
-    position: absolute;
-    top: 100%;
-    left: -100%;
-    width: 100%;
-    background: var(--second-bg-color);
-    flex-direction: column;
-    align-items: center;
-    transition: 0.3s;
-  }
-
-  header .navbar.active {
-    left: 0;
-  }
-
-  header .navbar ul {
-    flex-direction: column;
-  }
-
-  header .navbar ul li a {
-    padding: 1.5rem;
-    font-size: 2.2rem;
-  }
+   .space {
+    margin-bottom: 15rem; /* مسافة كبيرة بين الأقسام */
+  } 
 
   .home {
     flex-direction: column;
-    gap: 3rem;
     text-align: center;
+    gap: 4rem;
   }
 
   .home-img .img-box {
-    width: 40vw;
-    height: 40vw;
+    width: 45vw;
+    height: 45vw;
+    margin-bottom: 15rem;
+  }
+
+  .services-container {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .resume-container {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-container .portfolio-box {
+    margin-left: 0;
     grid-template-columns: 1fr;
   }
 
@@ -966,78 +896,19 @@ margin-left: 1.5rem;
   }
 }
 
-/* للأجهزة الصغيرة (موبايل) */
-@media (max-width: 768px) {
+/* 💻 لابتوب متوسط */
+@media (min-width: 993px) and (max-width: 1200px) {
   html {
-    font-size: 50%;
+    font-size: 58%;
   }
-
-  .home-details h1 {
-    font-size: 3rem;
-  }
-
-  .home-img .img-box {
-    width: 55vw;
-    height: 55vw;
-  }
-
+ .space {
+    margin-bottom: 12rem; /* مسافة كبيرة بين الأقسام */
+  } 
   .services-container {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .resume-list {
-    grid-template-columns: 1fr;
-    height: auto;
-  }
-
-  .portfolio-container .portfolio-box {
-    margin-left: 0;
-    grid-template-columns: 1fr;
-  }
-
-  .portfolio-box .portfolio-carousel {
-    height: 30rem;
-  }
-
-  .contact-box form {
-    padding: 2rem;
-  }
-
-  .contact-box .field-box {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* للشاشات الأصغر من 480px */
-@media (max-width: 480px) {
-  html {
-    font-size: 45%;
-  }
-
-  header #logo {
-    font-size: 2.4rem;
-  }
-
-  .home-details h1 {
-    font-size: 2.4rem;
-  }
-
-  .home-details h2 {
-    font-size: 1.8rem;
-  }
-
-  .home-img .img-box {
-    width: 65vw;
-    height: 65vw;
-  }
-
-  .btn {
-    font-size: 1.4rem;
-    padding: 0.8rem 2rem;
-  }
-
-  .contact-box .btn {
-    font-size: 1.4rem;
-    padding: 0.8rem 2rem;
+  .resume-container {
+    grid-template-columns: 1fr 1fr;
   }
 }
