@@ -29,6 +29,7 @@ body::after {
 
 body {
   height: 100vh;
+ overflow-x: hidden;
   color: white;
   font-size: 2rem;
   background: radial-gradient(circle at center, #0b0f1a, #000000 80%);
@@ -56,8 +57,6 @@ body::after {
   animation: starsMove 200s linear infinite reverse;
   opacity: 0.4;
 }
-
-
 @keyframes starsMove {
   from {
     transform: translate(0, 0);
@@ -66,6 +65,19 @@ body::after {
     transform: translate(-50%, -50%);
   }
 }
+.stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+  background-size: 200px 200px;
+  animation: starsMove 100s linear infinite;
+  opacity: 0.6;
+  z-index: -1; /* ورا كل العناصر */
+}
+
 
 section{
     position: absolute;
@@ -146,6 +158,7 @@ header .navbar ul li a.active{
     display: flex;
     align-items: center;
     gap: 5rem;
+    width: 100%;
 }
 .home-details h1{
     font-size: clamp(3.5rem,10vw,5.5rem);
@@ -303,7 +316,8 @@ section.active{
 }
 /* service section */
 .service {
-    
+        background: transparent;
+
     width: 100%;
     height: 100%;
     padding: 100rem 9% 30rem;
@@ -377,6 +391,8 @@ transition: 0.1s;
     width: 100%;
     height: 100%;
     padding: 30rem 9% 30rem;
+        background: transparent;
+
 }
 .resume-container{
     display: grid;
@@ -539,7 +555,9 @@ color: var(--main-color);
 .portfolio{
    width: 100%;
     height: 100%;
-    padding: 70rem 9% 30rem; 
+    padding: 30rem 9% 30rem; 
+    background: transparent;
+
 }
 .portfolio .heading {
       text-align: center;
@@ -664,8 +682,9 @@ margin-left: 1.5rem;
 .contact{
     width: 100%;
     height: 100%;
-    padding: 60rem 9% 30rem;
-   
+    padding: 50rem 9% 30rem;
+       background: transparent;
+
 }
 .contact .heading {
       text-align: center;
@@ -816,6 +835,7 @@ margin-left: 1.5rem;
     flex-direction: column;
     text-align: center;
     gap: 3rem;
+   
     
   }
 
@@ -826,7 +846,7 @@ margin-left: 1.5rem;
   }
 
   .services-container {
-    margin-bottom: 15rem;
+    margin-top: 15rem;
     grid-template-columns: 1fr;
   }
 
@@ -838,14 +858,18 @@ margin-left: 1.5rem;
     grid-template-columns: 1fr;
     height: auto;
   }
-
+  .portfolio{
+    margin-top: 40rem;
+  }
   .portfolio-container .portfolio-box {
     margin-left: 0;
     grid-template-columns: 1fr;
+   
   }
 
   .contact-container {
     grid-template-columns: 1fr;
+    margin-top: 20rem;
   }
 
   .contact-box form {
@@ -893,6 +917,7 @@ margin-left: 1.5rem;
 
   .contact-container {
     grid-template-columns: 1fr;
+    margin-top: 20rem;
   }
 }
 
